@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>RentCar Admin Panel</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+@await RenderSectionAsync("Styles", required: false)
+<body>
+
+	<aside class="sidebar" id="sidebar">
+		<a href="admin-layout.html" class="sidebar-logo">
+			<div class="logo-icon"><i class="fa-solid fa-car-side"></i></div>
+			<div class="logo-text">
+				<strong>RentCar</strong>
+				<span>Admin Panel</span>
+			</div>
+		</a>
+
+		<nav class="sidebar-nav" id="sidebarNav">
+			<a href="/Car/CarList/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-car"></i></span>
+				<span class="link-text">Arabalar</span>
+			</a>
+			<a href="/Branch/BranchList/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-building-user"></i></span>
+				<span class="link-text">Şubeler</span>
+			</a>
+			<a href="/Brand/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-tags"></i></span>
+				<span class="link-text">Markalar</span>
+			</a>
+			<a href="/Customer/CustomerList/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+				<span class="link-text">Müşteriler</span>
+			</a>
+			<a href="/Category/CategoryList/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span>
+				<span class="link-text">Kategoriler</span>
+			</a>
+			<a href="/CarModel/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-diagram-project"></i></span>
+				<span class="link-text">Araba Modelleri</span>
+			</a>
+			<a href="/OurFeature/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-star"></i></span>
+				<span class="link-text">Özelliklerimiz</span>
+			</a>
+			<a href="/Award/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-trophy"></i></span>
+				<span class="link-text">Ödüllerimiz</span>
+			</a>
+			<a href="/LatestNews/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-newspaper"></i></span>
+				<span class="link-text">Haberlerimiz</span>
+			</a>
+			<a href="/Testimonial/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-user-check"></i></span>
+				<span class="link-text">Müşteri Yorumları</span>
+			</a>
+			<a href="/FAQ/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-clipboard-question"></i></span>
+				<span class="link-text">S.S.S. (Sorular)</span>
+			</a>
+			<a href="/Contact/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+				<span class="link-text">İletişim</span>
+			</a>
+			<a href="/AdminBooking/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+				<span class="link-text">Rezervasyon</span>
+			</a>
+			<a href="/Default/Index/" class="nav-link">
+				<span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+				<span class="link-text">Ana Sayfa</span>
+			</a>
+		</nav>
+
+		<div class="sidebar-footer">
+			<div class="sidebar-user">
+				<img src="https://avatars.githubusercontent.com/u/226400363?v=4" alt="Admin" />
+				<div class="user-info">
+					<div class="user-name">Admin User</div>
+					<div class="user-role">Süper Yönetici</div>
+				</div>
+			</div>
+		</div>
+	</aside>
+
+	<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
+
+	<div class="main-wrapper" id="mainWrapper">
+
+		<nav class="navbar-top" id="navbarTop">
+			<button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">
+				<i class="fa-solid fa-bars"></i>
+			</button>
+			<div class="navbar-breadcrumb d-none d-sm-block">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="admin-layout.html">@ViewBag.Title1</a></li>
+					<li class="breadcrumb-item"><a href="#">@ViewBag.Title2</a></li>
+					<li class="breadcrumb-item active">@ViewBag.Title3</li>
+				</ol>
+			</div>
+			<div class="navbar-actions ms-auto">
+				<div class="dropdown notif-dropdown">
+					<button class="action-btn" data-bs-toggle="dropdown">
+						<i class="fa-regular fa-bell"></i><span class="badge-dot"></span>
+					</button>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<div class="notif-header"><h6>Bildirimler</h6><a href="#">Tümünü Gör</a></div>
+						<div class="notif-list">
+							<div class="notif-item"><div class="notif-icon" style="background:#e8efff;color:#1a56db;"><i class="fa-solid fa-calendar-check"></i></div><div class="notif-text"><p>Yeni rezervasyon talebi alındı</p><small>2 dakika önce</small></div></div>
+							<div class="notif-item"><div class="notif-icon" style="background:#f0fdf4;color:#10b981;"><i class="fa-solid fa-credit-card"></i></div><div class="notif-text"><p>₺4.200 ödeme alındı</p><small>3 saat önce</small></div></div>
+						</div>
+					</ul>
+				</div>
+				<button class="action-btn"><i class="fa-regular fa-envelope"></i></button>
+				<div class="navbar-divider d-none d-sm-block"></div>
+				<div class="dropdown admin-dropdown">
+					<a href="#" class="dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+						<img src="https://avatars.githubusercontent.com/u/226400363?v=4" alt="Admin">
+						<div class="admin-info d-none d-lg-flex">
+							<span class="admin-name">Admin User</span><span class="admin-role">Süper Yönetici</span>
+						</div>
+						<i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-muted);"></i>
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#"><i class="fa-regular fa-user"></i> Profil</a></li>
+						<li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear"></i> Ayarlar</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+		<main class="page-content">
+			@RenderBody()
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-text">© 2026 <span>RentCar</span> Yönetim Paneli — Tüm Hakları Saklıdır</div>
+			<div class="footer-links">
+				<a href="#">Gizlilik Politikası</a><a href="#">Kullanım Koşulları</a><a href="#">Destek</a>
+			</div>
+		</footer>
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+	<script src="/js/script.js"></script>
+
+	@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

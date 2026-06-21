@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Axiom.EntityLayer.Entities
+{
+    public class Rental
+    {
+        public int RentalId { get; set; }
+        public int CarId { get; set; }
+        public int CustomerId { get; set; }
+        public int PickupBranchId { get; set; }
+        public int ReturnBranchId { get; set; }
+        public DateTime PickupDate { get; set; }
+        public DateTime ReturnDate { get; set; }
+        public decimal TotalPrice { get; set; }
+        public string Status { get; set; }
+        public string NameSurname { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        public string Description { get; set; }
+    }
+}

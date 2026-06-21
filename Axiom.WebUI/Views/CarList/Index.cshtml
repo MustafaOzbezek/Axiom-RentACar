@@ -1,0 +1,355 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<Car>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="zxx">
+@await Component.InvokeAsync("_DefaultHeadComponentPartial")
+
+<body onload="initialize()">
+    <div id="wrapper">
+        @await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+
+        <div class="no-bottom no-top" id="content">
+            <div id="top"></div>
+
+            <section id="subheader" class="jarallax text-light" style="padding: 150px 0 100px 0; margin-top: 0;">
+                <img src="/axiom/images/background/2.jpg" class="jarallax-img" alt="">
+                <div class="center-y relative text-center">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <h1 style="font-weight: 800; letter-spacing: 2px; margin-top: 30px;">AKTİF ARAÇ FİLOMUZ</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-cars" style="padding: 60px 0; background-color: #fcfcfc;">
+                <div class="container">
+                    <div class="row">
+                        @* SOL FİLTRE PANELİ *@
+                        <div class="col-lg-3 pe-lg-4">
+                            <div class="filter-sidebar">
+                                @await Component.InvokeAsync("_CarCategoryViewComponentPartial")
+                                @await Component.InvokeAsync("_CarBrandViewComponentPartial")
+                                @await Component.InvokeAsync("_CarSeatViewComponentPartial")
+                                @await Component.InvokeAsync("_CarPriceViewComponentPartial")
+
+                                <div class="mt-4 pt-3 border-top">
+                                    <a asp-controller="CarList" asp-action="Index" class="btn-clear-all">
+                                        <i class="fa fa-trash me-2"></i>Filtreleri Sıfırla
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* SAĞ ARAÇ LİSTESİ *@
+                        <div class="col-lg-9">
+                            <div class="row g-4">
+                                @foreach (var item in Model)
+                                {
+                                    <div class="col-xl-4 col-lg-6 col-md-6">
+                                        <div class="car-card-modern">
+                                            <div class="card-image">
+                                                <img src="@item.ImageUrl" class="img-fluid" alt="@item.Brand?.BrandName">
+                                            </div>
+
+                                            <div class="card-body-custom">
+                                                <div class="card-header-flex">
+                                                    <h4 class="brand-title">@item.Brand?.BrandName</h4>
+                                                </div>
+
+                                                <div class="specs-grid">
+                                                    <div class="spec-item">
+                                                        <img src="/axiom/images/icons/1-green.svg"> <span>@item.SeatCount Kişi</span>
+                                                    </div>
+                                                    <div class="spec-item">
+                                                        <img src="/axiom/images/icons/2-green.svg"> <span>@item.LuggageCount Çanta</span>
+                                                    </div>
+                                                    <div class="spec-item">
+                                                        <img src="/axiom/images/icons/3-green.svg"> <span>@item.FuelType</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="card-footer-flex">
+                                                    <div class="price-box">
+                                                        <span class="price-tag">Günlük</span>
+                                                        <span class="price-val">@item.DailyPrice.ToString("N0") <small>₺</small></span>
+                                                    </div>
+                                                    <a href="/CarList/CarDetail/@item.CarId" class="btn-rent-modern">
+                                                        Kirala
+                                                    </a>
+                                                </div>
+
+                                                <div class="text-center mt-3">
+                                                    <span class="model-name-badge">@item.CarModel?.ModelName</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            @* SAYFALAMA BUTONLARI *@
+                            <div class="row">
+                                <div class="col-md-12 text-center mt-5">
+                                    <div class="pagination-wrapper">
+                                        @Html.PagedListPager(Model, page => Url.Action("Index", new 
+                                        { 
+                                            page,
+                                            vtype = Context.Request.Query["vtype"], 
+                                            brandId = Context.Request.Query["brandId"], 
+                                            seat = Context.Request.Query["seat"],
+                                            minPrice = Context.Request.Query["minPrice"],
+                                            maxPrice = Context.Request.Query["maxPrice"]
+                                        }), 
+                                        new PagedListRenderOptions {
+                                            LiElementClasses = new string[] { "page-item" },
+                                            PageClasses = new string[] { "page-link" },
+                                            UlElementClasses = new string[] { "pagination", "justify-content-center" }
+                                        })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        @await Component.InvokeAsync("_DefaultFooterComponentPartial")
+        @await Component.InvokeAsync("_DefaultScriptComponentPartial")
+    </div>
+
+    @* Sayfalama için özel CSS *@
+    <style>
+        .pagination-wrapper .page-item.active .page-link {
+            background-color: #1ecb15;
+            border-color: #1ecb15;
+            color: #fff;
+        }
+        .pagination-wrapper .page-link {
+            color: #111;
+            font-weight: bold;
+            border: 1px solid #eee;
+            margin: 0 3px;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+        .pagination-wrapper .page-link:hover {
+            background-color: #1ecb15;
+            color: #fff;
+        }
+    </style>
+</body>
+</html>
+<style>
+    /* 2. DEĞİŞİKLİK: Navbar'ı en üste sabitleyip beyaz bandı kaldıran CSS */
+    header {
+        position: absolute !important;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #content {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    /* 1. FİLTRE DÜZELTME */
+    .de_checkbox input[type="checkbox"] {
+        display: none !important;
+    }
+
+    .de_checkbox label::before,
+    .de_checkbox label::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .de_checkbox label {
+        padding-left: 0 !important;
+        margin-bottom: 12px !important;
+        cursor: pointer;
+        color: #555 !important;
+        font-size: 14px;
+        font-weight: 500;
+        display: block !important;
+        visibility: visible !important;
+        transition: all 0.2s ease;
+    }
+
+        .de_checkbox label:hover {
+            color: #24d124 !important;
+            padding-left: 5px !important;
+        }
+
+    /* 2. GENEL SAYFA DÜZENİ */
+    #subheader h1 {
+        text-shadow: 0px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .filter-sidebar h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e3056;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #eee;
+        text-transform: uppercase;
+    }
+
+    /* 3. MODERN KART TASARIMI */
+    .car-card-modern {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #f0f0f0;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+        .car-card-modern:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: #24d12433;
+        }
+
+    .card-image {
+        padding: 25px;
+        background: #f9f9f9;
+        border-radius: 20px 20px 0 0;
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .card-image img {
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+    .card-body-custom {
+        padding: 20px 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .brand-title {
+        font-size: 19px;
+        font-weight: 800;
+        color: #1e3056;
+        margin: 0;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f1f1;
+        margin-bottom: 15px;
+    }
+
+    .spec-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #777;
+    }
+
+        .spec-item img {
+            width: 16px;
+            margin-bottom: 4px;
+        }
+
+    /* 4. ALT KISIM VE BUTON HİZALAMA DÜZELTMESİ */
+    .card-footer-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 5px;
+    }
+
+    .price-box {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    .price-tag {
+        font-size: 11px;
+        font-weight: 700;
+        color: #888;
+        text-transform: uppercase;
+    }
+
+    .price-val {
+        font-size: 20px;
+        font-weight: 900;
+        color: #1e3056;
+    }
+
+    .btn-rent-modern {
+        background: #24d124;
+        color: #fff !important;
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 14px;
+        text-decoration: none !important;
+        transition: 0.3s;
+        display: inline-block;
+        line-height: 1;
+    }
+
+        .btn-rent-modern:hover {
+            background: #1eb91e;
+            box-shadow: 0 5px 15px rgba(36, 209, 36, 0.3);
+        }
+
+    .model-name-badge {
+        font-size: 10px;
+        background: #f0f2f5;
+        color: #78829d;
+        padding: 3px 12px;
+        border-radius: 50px;
+        font-weight: 700;
+    }
+
+    .btn-clear-all {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border: 1px solid #ff4d4d;
+        color: #ff4d4d !important;
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+
+        .btn-clear-all:hover {
+            background: #ff4d4d;
+            color: #fff !important;
+        }
+</style>
